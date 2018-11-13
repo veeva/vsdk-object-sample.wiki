@@ -28,8 +28,8 @@ The **vsdk-object-sample** project covers the creation of a  **vSDK Product** re
 
 #### General Guidelines
 
--   The  **RequestContextObject** class implements [Request Context functionality](https://internal-developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
--   The  **UserDefinedUtils** class implements [User-Defined Class functionality](https://internal-developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors (throwBatchErrors) and conditionally requiring fields (requiredDependentField).
+-   The  **RequestContextObject** class implements [Request Context functionality](https://developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
+-   The  **UserDefinedUtils** class implements [User-Defined Class functionality](https://developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors (throwBatchErrors) and conditionally requiring fields (requiredDependentField).
 -   The **UserDefinedUtils** class also contains an **example_type** variable that can be set to control functionality in the project. You can set this variable to any of the following. By default, it is set to  **ALL**:
     -   **ALL** - this will run through all the triggers and initiate workflows and user actions in CountryBrandLifeCycleUserActions.java
     -   **NO_WORKFLOW** - this will run all triggers but will not run workflows or state changes in CountryBrandLifeCycleUserActions.java.
@@ -44,8 +44,8 @@ The project contains two separate vault packages (VPK) in the **deploy-vpk** dir
 
 The  **VPKs need to be deployed to your vault**  prior to debugging these use cases:
 
-1.  Clone or download the sample Maven project [vSDK Object Sample project](https://gitlab.com/veeva/vsdk-object-sample) from Gitlab.
-2.  Run through the [Getting Started](https://internal-developer.veevavault.com/sdk/#Getting_Started) guide to setup your deployment environment.
+1.  Clone or download the sample Maven project [vSDK Object Sample project](https://github.com/veeva/vsdk-object-sample) from GitHub.
+2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to setup your deployment environment.
 3.  Log in to your vault and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
     >  Deploy Object Action code:  Select the **\deploy-vpk\code\vsdk-object-sample-action-code.vpk** file.
 4.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
@@ -89,7 +89,7 @@ All States:
 
 ### Run the Project
 
-To see the project in action, configure the  [debugger](https://internal-developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://internal-developer.veevavault.com/sdk/#Deploy) the code to your vault.
+To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://developer.veevavault.com/sdk/#Deploy) the code to your vault.
 
 Once the project is in debug or deployed to vault:
 
