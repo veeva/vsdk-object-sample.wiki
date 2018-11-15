@@ -15,11 +15,11 @@ The **vSDKChangeRoleUserAction** class in the sample project contains code to ad
 
 ## Run the action
 
-Unlike Record Triggers, a custom actions must be deployed to Vault and configured on an Object in order for it to be available in the UI. This means you CANNOT debug your an action until it has been deployed. See [Actions](https://internal-developer.veevavault.com/sdk/#Actions) for more information.
+Unlike Record Triggers, a custom actions must be deployed to Vault and configured on an Object in order for it to be available in the UI. This means you CANNOT debug your an action until it has been deployed. See [Actions](https://developer.veevavault.com/sdk/#Actions) for more information.
 
 The VPK deployed in the **Setup** section contains the object action and should not need to be deployed again.
 
-To see the action in use, configure the [debugger](https://internal-developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or directly run the deployed code. When ready:
+To see the action in use, configure the [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or directly run the deployed code. When ready:
 
 -   Navigate to the  **vSDK Product** that you created.
 -   Select **Run vSDK Change Role User Action** from the gear menu.
