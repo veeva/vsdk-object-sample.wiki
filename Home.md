@@ -13,19 +13,6 @@ The **vsdk-object-sample** project covers the creation of a  **vSDK Product** re
 -   The completion of the workflow will trigger a state change (update) to the vSDK Country Brand record and it's associated vSDK Product record.
 -   A custom User Action to change the owner role of a vSDK Product's related vSDK Country Brand records.
 
-#### Trigger Examples
-
--   [Field Default](/triggers/Field-Default)
--   [Field Validation](/triggers/Field-Validation)
--   [Conditionally Required Fields](/triggers/Conditionally-Required-Fields)
--   [Create Related Records](/triggers/Create-Related-Records)
--   [Start Workflow](/triggers/Start-Workflow)
--   [Change State](/triggers/Change-State)
-
-#### Action Examples
-
--   [Change Role Membership](/actions/Change-Role-Membership)
-
 #### General Guidelines
 
 -   The  **RequestContextObject** class implements [Request Context functionality](https://developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
