@@ -20,7 +20,7 @@ The **vsdk-object-sample** project covers the creation of a  _vSDK Product_ reco
 -   The `UserDefinedUtils` class also contains an **example_type** variable that can be set to control functionality in the project. You can set this variable to any of the following. By default, it is set to  **ALL**:
     -   `ALL` - this will run through all the triggers and initiate workflows and user actions in CountryBrandLifeCycleUserActions.java
     -   `NO_WORKFLOW` - this will run all triggers but will not run workflows or state changes in CountryBrandLifeCycleUserActions.java.
-    -   `REQUEST_CONTEXT`  - this will run through triggers demonstrating RequestContext functionality in ProductInitializeRequestContextValue.java and ProductCreateRelatedCountryBrand.java
+    -   `REQUEST_CONTEXT`  - this will run through triggers demonstrating `RequestContext` functionality in ProductInitializeRequestContextValue.java and ProductCreateRelatedCountryBrand.java
 -   The workflows are evaluated on the _vSDK Country Brand_ records.
 
 ---
