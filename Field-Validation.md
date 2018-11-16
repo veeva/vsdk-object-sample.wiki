@@ -22,7 +22,7 @@ The [ProductFieldValueValidations](../blob/release/javasdk/src/main/java/com/vee
     -   This Request Context map is used to verify if the region has any associated countries.
     -   The  `expected_date__c`  field is then validated as being the current date or later on the _vSDK Product_ record.
 
-To test the `executeRequestContext()` function, set UserDefinedUtils.example_type = REQUEST_CONTEXT.
+To test the `executeRequestContext()` function, set `UserDefinedUtils.example_type = REQUEST_CONTEXT`.
 
 Sample code for `executeLocalContext()` is shown below:
 
