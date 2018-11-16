@@ -29,18 +29,18 @@ The **vsdk-object-sample** project covers the creation of a  **vSDK Product** re
 
 The project contains two separate vault packages (VPK) in the **deploy-vpk** directory with the necessary Objects, Actions, Lifecycles, Workflows, and custom object actions for the following examples.
 
-The  **VPKs need to be deployed to your vault**  prior to debugging these use cases:
+The  VPKs need to be deployed to your vault  prior to debugging these use cases:
 
 1.  Clone or download the sample Maven project [vSDK Object Sample project](https://github.com/veeva/vsdk-object-sample) from GitHub.
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to set up your deployment environment.
 3.  Log in to your vault and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
-    >  Deploy Object Action code:  Select the **\deploy-vpk\code\vsdk-object-sample-action-code.vpk** file.
+    >  Deploy Object Action code:  Select the `\deploy-vpk\code\vsdk-object-sample-action-code.vpk` file.
 4.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
    ![reviewdeploy-code](uploads/c8e3f5383cca9b9db7ed4015e1420a99/reviewdeploy-code.png)
 5.  Click **Next**.
 6.  On the confirmation page, review and click **Finish**. You will receive an email when Vault completes the deployment.
 7.  Repeat steps 3-6 for the vault components:
-    >  Deploy vault components:  Select the **\deploy-vpk\vsdk-object-sample-components\vsdk-object-sample-components.vpk** file.
+    >  Deploy vault components:  Select the `\deploy-vpk\vsdk-object-sample-components\vsdk-object-sample-components.vpk` file.
 
 Once the package has been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample trigger code.
 
