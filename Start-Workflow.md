@@ -1,6 +1,6 @@
 ## Business Requirement
 
-After the _vSDK Country Brand_ records are created by the ProductCreateRelatedCountryBrand trigger, the "Evaluate Country Brand" workflow will automatically be triggered on each record. This workflow is routed to all Vault Owners to evaluate each _vSDK Country Brand_ as a valid brand or not applicable for the country.  
+After the _vSDK Country Brand_ records are created by the `ProductCreateRelatedCountryBrand` trigger, the "Evaluate Country Brand" workflow will automatically be triggered on each record. This workflow is routed to all Vault Owners to evaluate each _vSDK Country Brand_ as a valid brand or not applicable for the country.  
 
 <img src="uploads/8ca2476c7ec5b13ce6a6747bbf6193b3/workflowstep1.png"  label="workflowstep1" width="50%">
 
@@ -11,8 +11,8 @@ The [CountryBrandLifeCycleUserActions ](../blob/release/javasdk/src/main/java/co
 ### Key Concepts 
 
 -   Starts the _vSDK Country Brand Penetration_ workflow on each new record.
--   In order to start the workflow asynchronously, the Job Service calls the "Evaluate Country Brand" object user action. The user will receive a notification email when the workflow has started.
--   The JobParameter object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+-   In order to start the workflow asynchronously, the `JobService` calls the "Evaluate Country Brand" object user action. The user will receive a notification email when the workflow has started.
+-   The `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
     -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
