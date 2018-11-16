@@ -6,7 +6,7 @@ After the _vSDK Country Brand_ records are created by the ProductCreateRelatedCo
 
 ## Trigger Logic
 
-The [CountryBrandLifeCycleUserActions ](../javasdk/src/main/java/com/veeva/vault/custom/triggers/workflows/CountryBrandLifeCycleUserActions.java)class in the project contains code to address this requirement.
+The [CountryBrandLifeCycleUserActions ](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/workflows/CountryBrandLifeCycleUserActions.java)class in the project contains code to address this requirement.
 
 ### Key Concepts 
 
