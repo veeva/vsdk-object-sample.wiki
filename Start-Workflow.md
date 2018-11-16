@@ -26,7 +26,7 @@ The [CountryBrandLifeCycleUserActions ](../blob/release/javasdk/src/main/java/co
 -   Run the Job.
 -   Navigate to the new _vSDK Country Brand_ records and you will see a workflow user task is available on the each record.
 
-To  **disable** the automatic initialization of the workflow and state changes, set UserDefinedUtils.example_type = NO_WORKFLOW.
+To disable the automatic initialization of the workflow and state changes, set `UserDefinedUtils.example_type = NO_WORKFLOW`.
 
 Sample code is shown below:
 
