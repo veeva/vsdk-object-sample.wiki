@@ -21,11 +21,11 @@ The VPK deployed in the **Setup** section contains the object action and should 
 
 To see the action in use, configure the [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or directly run the deployed code. When ready:
 
--   Navigate to the  **vSDK Product** that you created.
--   Select **Run vSDK Change Role User Action** from the gear menu.
--   The  **vSDK Product** record will have its  **Owner** field updated to the current user.
--   The related  **vSDK Country Brand**  records will have their  **Owner** updated to the current user.
-    -   ​You can verify this be navigating to the _vSDK Country Brand_ record and selecting  the  **Sharing Settings** tab on the right-hand side.
+1. Navigate to the  **vSDK Product** that you created.
+1. Select **Run vSDK Change Role User Action** from the gear menu.
+1. The  **vSDK Product** record will have its  **Owner** field updated to the current user.
+1. The related  **vSDK Country Brand**  records will have their  **Owner** updated to the current user.
+    - ​You can verify this be navigating to the _vSDK Country Brand_ record and selecting  the  **Sharing Settings** tab on the right-hand side.
 
 Sample code is shown below:
 
