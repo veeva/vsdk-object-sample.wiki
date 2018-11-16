@@ -5,29 +5,29 @@ Triggers and Actions can be used to address a number of business requirements th
 
 ### **Introduction**
 
-The **vsdk-object-sample** project covers the creation of a  **vSDK Product** record and related  **vSDK Country Brand**  records. The project will step through:
+The **vsdk-object-sample** project covers the creation of a  _vSDK Product_ record and related  _vSDK Country Brand_  records. The project will step through:
 
--   Field defaulting, field validation, and conditionally required fields on the vSDK Product record.
--   Creating related vSDK Country Brand records based on the vSDK Region associated with the vSDK Product record.
--   The creation of the vSDK Country Brand records will kick off a workflow on each country brand record.
--   The completion of the workflow will trigger a state change (update) to the vSDK Country Brand record and it's associated vSDK Product record.
--   A custom User Action to change the owner role of a vSDK Product's related vSDK Country Brand records.
+-   Field defaulting, field validation, and conditionally required fields on the _vSDK Product_ record.
+-   Creating related _vSDK Country Brand_ records based on the _vSDK Region_ associated with the vSDK Product record.
+-   The creation of the _vSDK Country Brand_ records will kick off a workflow on each country brand record.
+-   The completion of the workflow will trigger a state change (update) to the _vSDK Country Brand_ record and it's associated _vSDK Product_ record.
+-   A custom User Action to change the owner role of a _vSDK Product's_ related _vSDK Country Brand_ records.
 
 #### General Guidelines
 
--   The  **RequestContextObject** class implements [Request Context functionality](https://developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
--   The  **UserDefinedUtils** class implements [User-Defined Class functionality](https://developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors (throwBatchErrors) and conditionally requiring fields (requiredDependentField).
--   The **UserDefinedUtils** class also contains an **example_type** variable that can be set to control functionality in the project. You can set this variable to any of the following. By default, it is set to  **ALL**:
-    -   **ALL** - this will run through all the triggers and initiate workflows and user actions in CountryBrandLifeCycleUserActions.java
-    -   **NO_WORKFLOW** - this will run all triggers but will not run workflows or state changes in CountryBrandLifeCycleUserActions.java.
-    -   **REQUEST_CONTEXT**  - this will run through triggers demonstrating RequestContext functionality in ProductInitializeRequestContextValue.java and ProductCreateRelatedCountryBrand.java
--   The workflows are evaluated on the vSDK Country Brand records.
+-   The  [RequestContextObject](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/RequestContextObject.java) class implements [Request Context functionality](https://developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
+-   The  [UserDefinedUtils](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/UserDefinedUtils.java) class implements [User-Defined Class functionality](https://developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors (throwBatchErrors) and conditionally requiring fields (requiredDependentField).
+-   The `UserDefinedUtils` class also contains an **example_type** variable that can be set to control functionality in the project. You can set this variable to any of the following. By default, it is set to  **ALL**:
+    -   `ALL` - this will run through all the triggers and initiate workflows and user actions in CountryBrandLifeCycleUserActions.java
+    -   `NO_WORKFLOW` - this will run all triggers but will not run workflows or state changes in CountryBrandLifeCycleUserActions.java.
+    -   `REQUEST_CONTEXT`  - this will run through triggers demonstrating RequestContext functionality in ProductInitializeRequestContextValue.java and ProductCreateRelatedCountryBrand.java
+-   The workflows are evaluated on the _vSDK Country Brand_ records.
 
 ---
 
 ### **Setup**
 
-The project contains two separate vault packages (VPK) in the **deploy-vpk** directory with the necessary Objects, Actions, Lifecycles, Workflows, and custom object actions for the following examples.
+The project contains two separate vault packages (VPK) in the `deploy-vpk` directory with the necessary Objects, Actions, Lifecycles, Workflows, and custom object actions for the following examples.
 
 The  VPKs need to be deployed to your vault  prior to debugging these use cases:
 
