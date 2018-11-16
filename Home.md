@@ -16,7 +16,7 @@ The **vsdk-object-sample** project covers the creation of a  _vSDK Product_ reco
 #### General Guidelines
 
 -   The  [RequestContextObject](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/RequestContextObject.java) class implements [Request Context functionality](https://developer.veevavault.com/sdk/#Request_Context) for storing a reusable map of regions to countries.
--   The  [UserDefinedUtils](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/UserDefinedUtils.java) class implements [User-Defined Class functionality](https://developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors (throwBatchErrors) and conditionally requiring fields (requiredDependentField).
+-   The  [UserDefinedUtils](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/udc/UserDefinedUtils.java) class implements [User-Defined Class functionality](https://developer.veevavault.com/sdk/#User_Defined_Classes) for throwing batch errors - `throwBatchErrors` - and conditionally requiring fields - `requiredDependentField`.
 -   The `UserDefinedUtils` class also contains an **example_type** variable that can be set to control functionality in the project. You can set this variable to any of the following. By default, it is set to  **ALL**:
     -   `ALL` - this will run through all the triggers and initiate workflows and user actions in CountryBrandLifeCycleUserActions.java
     -   `NO_WORKFLOW` - this will run all triggers but will not run workflows or state changes in CountryBrandLifeCycleUserActions.java.
