@@ -15,20 +15,20 @@ The [CountryBrandLifeCycleUserActions](../blob/release/javasdk/src/main/java/com
 
 -   When a workflow is completed and the state is changed to "Active", "Terminated", or "Not Applicable", an AFTER_UPDATE event is triggered on the _vSDK Country Brand_ record.
 -   To trigger a state change on the associated _vSDK Product_, the configured User Action to change state must be invoked via the Job Service, e.g. "Change State To In Use" on the "Pending" state or "Change State to Off Market" on the "In Use" state.
--   The JobParameter object has two required parameters that must be set: the **records** and  **user_action_name** parameters.
-    -   For  **records**, add each new vSDK Country Brand record to a List<Record> and use it as the input.
+-   The JobParameter object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+    -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
         
-    -   For  **user_action_name**, use the name of the object user action:
+    -   For  `user_action_name`, use the name of the object user action:
         
         `jobParameters.setValue("user_action_name", "change_state_to_in_use_useraction__c");` 
         
         -   The user action name is derived from the user action label, in lower case with "_useraction__c" appended to it.
         -   Note: there are cases where the user action name (including the _useraction suffix) is truncated to 39 characters before the final namespace "__c". If you get an error telling you the user action name is not found, use the REST API on Objectlifecycle to find out the exact name. Endpoint: /api/{{version}}/configuration/Objectlifecycle
 -   Run the Job.
--   If "Product is marketed in this country", then the vSDK Product's state will be set to "In Use".
--   If all _vSDK Country Brand_ records for a _vSDK Product_ are marked as "Product is not applicable" or "Terminated", then the vSDK Product's state will be set to "Off Market".
+-   If "Product is marketed in this country", then the _vSDK Product's_ state will be set to "In Use".
+-   If all _vSDK Country Brand_ records for a _vSDK Product_ are marked as "Product is not applicable" or "Terminated", then the _vSDK Product's_ state will be set to "Off Market".
 
 To **disable** the automatic initialization of the workflow and state changes, set UserDefinedUtils.example_type = NO_WORKFLOW.
 
