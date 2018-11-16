@@ -1,17 +1,17 @@
 
 ## Business Requirement
 
-When creating or updating a new  **vSDK Product**  record, if the **compound__c** =  **Yes**, then the  **compound_id__c** cannot be blank.
+When creating or updating a new  _vSDK Product_  record, if the `compound__c` is equal to "Yes", then the `compound_id__c` cannot be blank.
 
 ## Trigger Logic
 
-The **ProductRequiredFields** class in the project contains code to address this requirement.
+The [ProductRequiredFields](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/ProductRequiredFields.java) class in the project contains code to address this requirement.
 
 ### Key Concepts 
 
--   The  **Compound ID** is required if the  **Compound** field is set to true.
--   The **setError()** method cancels the save or update operation. An error message can be specified to return to the end user.
--   Canceling an operation is only allowed in the **BEFORE_INSERT** event before data is persisted.
+-   The  _Compound ID_ is required if the  _Compound_ field is set to true.
+-   The `setError()` method cancels the save or update operation. An error message can be specified to return to the end user.
+-   Canceling an operation is only allowed in the BEFORE_INSERT event before data is persisted.
 
 Sample code is shown below:
 
