@@ -1,17 +1,17 @@
 
 ## Business Requirement
 
-A user needs to assign themselves to be the owner of the **vSDK Product** and all of its related **vSDK Country Brand** records.
+A user needs to assign themselves to be the owner of the _vSDK Product_ and all of its related _vSDK Country Brand_ records.
 
 ## Action Logic
 
-The **vSDKChangeRoleUserAction** class in the sample project contains code to address this requirement.
+The [vSDKChangeOwnerUserAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSDKChangeOwnerUserAction.java) class in the sample project contains code to address this requirement.
 
 ### Key Concepts
 
--   The current user is assigned to the "owner__c" field and the record is saved.
--   The RecordRoleService is then used to retrieve the record roles for each vSDK Country Brand record associated to the vSDK Product.
--   The action checks to see if the defined current user is already in the owner__v role either directly or via a group. If the user isn't in the role, a RecordRoleUpdate is created where the existing owner is removed and the current user is added to the role.
+-   The current user is assigned to the `owner__c` field and the record is saved.
+-   The `RecordRoleService` is then used to retrieve the record roles for each _vSDK Country Brand_ record associated to the _vSDK Product_.
+-   The action checks to see if the defined current user is already in the _owner__v_ role either directly or via a group. If the user isn't in the role, a `RecordRoleUpdate` is created where the existing owner is removed and the current user is added to the role.
 
 ## Run the action
 
@@ -25,7 +25,7 @@ To see the action in use, configure the [debugger](https://developer.veevavault.
 -   Select **Run vSDK Change Role User Action** from the gear menu.
 -   The  **vSDK Product** record will have its  **Owner** field updated to the current user.
 -   The related  **vSDK Country Brand**  records will have their  **Owner** updated to the current user.
-    -   ​You can verify this be navigating to the vSDK Country Brand record and selecting  the  **Sharing Settings** tab on the right-hand side.
+    -   ​You can verify this be navigating to the _vSDK Country Brand_ record and selecting  the  **Sharing Settings** tab on the right-hand side.
 
 Sample code is shown below:
 
