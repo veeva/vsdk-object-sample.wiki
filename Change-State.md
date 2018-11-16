@@ -9,7 +9,7 @@ When a product's _vSDK Country Brand_ records are all in "Terminated" or "Not Ap
 
 ## Trigger Logic
 
-The [CountryBrandLifeCycleUserActions](../javasdk/src/main/java/com/veeva/vault/triggers/workflows/CountryBrandLifeCycleUserActions.java) class in the project contains code to address this requirement.
+The [CountryBrandLifeCycleUserActions](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/workflows/CountryBrandLifeCycleUserActions.java) class in the project contains code to address this requirement.
 
 ### Key Concepts
 
