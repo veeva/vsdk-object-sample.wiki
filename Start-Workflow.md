@@ -1,30 +1,30 @@
 ## Business Requirement
 
-After the vSDK Country Brand records are created by the ProductCreateRelatedCountryBrand trigger, the "Evaluate Country Brand" workflow will automatically be triggered on each record. This workflow is routed to all Vault Owners to evaluate each vSDK Country Brand as a valid brand or not applicable for the country.  
+After the _vSDK Country Brand_ records are created by the ProductCreateRelatedCountryBrand trigger, the "Evaluate Country Brand" workflow will automatically be triggered on each record. This workflow is routed to all Vault Owners to evaluate each _vSDK Country Brand_ as a valid brand or not applicable for the country.  
 
 <img src="uploads/8ca2476c7ec5b13ce6a6747bbf6193b3/workflowstep1.png"  label="workflowstep1" width="50%">
 
 ## Trigger Logic
 
-The **CountryBrandLifeCycleUserActions** class in the project contains code to address this requirement.
+The [CountryBrandLifeCycleUserActions ](../javasdk/src/main/java/com/veeva/vault/custom/triggers/workflows/CountryBrandLifeCycleUserActions.java)class in the project contains code to address this requirement.
 
 ### Key Concepts 
 
--   Starts the "vSDK Country Brand Penetration" workflow on each new record.
+-   Starts the _vSDK Country Brand Penetration_ workflow on each new record.
 -   In order to start the workflow asynchronously, the Job Service calls the "Evaluate Country Brand" object user action. The user will receive a notification email when the workflow has started.
 -   The JobParameter object has two required parameters that must be set: the **records** and  **user_action_name** parameters.
     -   For  **records**, add each new vSDK Country Brand record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
         
-    -   For  **user_action_name**, use the name of the object user action**.****​**
+    -   For  **user_action_name**, use the name of the object user action:
         
         `jobParameters.setValue("user_action_name", "evaluate_country_brand_useraction__c");` 
         
         -   The user action name is derived from the user action label, in lower case with "_useraction__c" appended to it.
-        -   Note: there are cases where the user action name (including the _useraction suffix) is truncated to 39 characters before the final namespace "__c". If you get an error telling you the user action name is not found, use the REST API on Objectlifecycle to find out the exact name. Endpoint: [/api/{{version}}/configuration/Objectlifecycle](https://%7B%7Bserver%7D%7D/api/%7B%7Bversion%7D%7D/configuration/Objectlifecycle)
+        -   Note: there are cases where the user action name (including the _useraction suffix) is truncated to 39 characters before the final namespace "__c". If you get an error telling you the user action name is not found, use the REST API on Objectlifecycle to find out the exact name. Endpoint: /api/{{version}}/configuration/Objectlifecycle
 -   Run the Job.
--   Navigate to the new vSDK Country Brand records and you will see a workflow user task is available on the each record.
+-   Navigate to the new _vSDK Country Brand_ records and you will see a workflow user task is available on the each record.
 
 To  **disable** the automatic initialization of the workflow and state changes, set UserDefinedUtils.example_type = NO_WORKFLOW.
 
