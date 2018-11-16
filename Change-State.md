@@ -14,8 +14,8 @@ The [CountryBrandLifeCycleUserActions](../blob/release/javasdk/src/main/java/com
 ### Key Concepts
 
 -   When a workflow is completed and the state is changed to "Active", "Terminated", or "Not Applicable", an AFTER_UPDATE event is triggered on the _vSDK Country Brand_ record.
--   To trigger a state change on the associated _vSDK Product_, the configured User Action to change state must be invoked via the Job Service, e.g. "Change State To In Use" on the "Pending" state or "Change State to Off Market" on the "In Use" state.
--   The JobParameter object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+-   To trigger a state change on the associated _vSDK Product_, the configured User Action to change state must be invoked via the `JobService`, e.g. "Change State To In Use" on the "Pending" state or "Change State to Off Market" on the "In Use" state.
+-   The `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
     -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
