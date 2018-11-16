@@ -12,12 +12,12 @@ The [CountryBrandLifeCycleUserActions ](../blob/release/javasdk/src/main/java/co
 
 -   Starts the _vSDK Country Brand Penetration_ workflow on each new record.
 -   In order to start the workflow asynchronously, the Job Service calls the "Evaluate Country Brand" object user action. The user will receive a notification email when the workflow has started.
--   The JobParameter object has two required parameters that must be set: the **records** and  **user_action_name** parameters.
-    -   For  **records**, add each new vSDK Country Brand record to a List<Record> and use it as the input.
+-   The JobParameter object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+    -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
         
-    -   For  **user_action_name**, use the name of the object user action:
+    -   For  `user_action_name`, use the name of the object user action:
         
         `jobParameters.setValue("user_action_name", "evaluate_country_brand_useraction__c");` 
         
