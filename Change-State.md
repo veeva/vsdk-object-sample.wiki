@@ -30,7 +30,7 @@ The [CountryBrandLifeCycleUserActions](../blob/release/javasdk/src/main/java/com
 -   If "Product is marketed in this country", then the _vSDK Product's_ state will be set to "In Use".
 -   If all _vSDK Country Brand_ records for a _vSDK Product_ are marked as "Product is not applicable" or "Terminated", then the _vSDK Product's_ state will be set to "Off Market".
 
-To **disable** the automatic initialization of the workflow and state changes, set UserDefinedUtils.example_type = NO_WORKFLOW.
+To disable the automatic initialization of the workflow and state changes, set `UserDefinedUtils.example_type = NO_WORKFLOW`.
 
 Sample code is shown below:
 
