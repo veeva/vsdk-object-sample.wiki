@@ -3,17 +3,17 @@
 
 When creating a new vSDK Product record, default the following fields:
 
--   **internal_name__c** = "BIORAD:" + name__v in lower case
--   **expected_date__c** = 1 week from the created date if null
--   **reviewer__c** = the user that created the record
+-   Internal Name - `internal_name__c` is equal to `"BIORAD:" + name__v` in lower case
+-   Expected Date - `expected_date__c `- is equal to 1 week from the created date if null
+-   Reviewer - `reviewer__c` - is equal to the user that created the record
 
 ## Trigger Logic
 
-The **ProductFieldDefaults** class in the sample project contains code to address this requirement.
+The [ProductFieldDefaults](,,/blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/ProductFieldDefaults.java) class in the sample project contains code to address this requirement.
 
 ### Key Concepts
 
--   The  **Internal Name**,  **Expected Date**, and  **Reviewer** fields will be defaulted on the vSDK Product record.
+-   The  `internal_name__c`,  `expected_date__c `, and  `reviewer__c` fields will be defaulted on the _vSDK Product_ record.
 -   Defaulting field values should occur in the BEFORE_INSERT event so that the new values can be set before the record is saved.
 -   The trigger must be the second BEFORE_INSERT trigger to execute. This is done by specifying the execution order (order = TriggerOrder.NUMBER_2) in the @RecordTriggerInfo annotation.
 
