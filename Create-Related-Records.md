@@ -1,31 +1,30 @@
 
 ## Business Requirement
 
-When creating a new  **vSDK Product** record, given the  **region__c**  value provided by the user, automatically create a  **vSDK Country Brand**  record for each vSDK Country in the selected vSDK Region.
+When creating a new  _vSDK Product_ record, given the `region__c` value provided by the user, automatically create a  _vSDK Country Brand_ record for each _vSDK Country_ in the selected _vSDK Region_.
 
 ## Trigger Logic
 
-The **ProductCreateRelatedCountryBrand** class in the project contains code to address this requirement.
+The [ProductCreateRelatedCountryBrand](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/ProductCreateRelatedCountryBrand.java) class in the project contains code to address this requirement.
 
 ### Key Concepts
 
-- **QueryService** - used to query all vSDK Countries related to the **Region** selected in the new vSDK Product record.
-    -   The query sent to the QueryService must be a valid **VQL** query. You should test the VQL using the  [Vault API](http://developer.veevavault.com/docs/vault-query-api-overview/)  first. Invalid VQL will cause an exception displayed in the debugger console.
-    - The returned **QueryResponse** can be streamed (as shown below) or iterated through with streamResults().iterator().
-- **RecordService** - used to create new related vSDK Country Brand records and assign field values to them.
-    -   Related records should be created in an **AFTER_INSERT** event, so that the parent/referenced record is saved first. This allows its record ID to be used when setting the reference in the related/child record.
-    -   In this case, the vSDK Product record's ID is retrieved after it's saved and is used to set the product__c reference field in vSDK Country Brand by using the RecordService.
-    -   vSDK Country Brand records are created based on vSDK Countries in the vSDK Region. These are related to the vSDK Product.
+- **QueryService** - used to query all _vSDK Countries_ related to the _Region_ selected in the new _vSDK Product_ record.
+    -   The query sent to the QueryService must be a valid VQL query. You should test the VQL using the  [Vault API](http://developer.veevavault.com/docs/vault-query-api-overview/)  first. Invalid VQL will cause an exception displayed in the debugger console.
+    - The returned QueryResponse can be streamed (as shown below) or iterated through with `streamResults().iterator()`.
+- **RecordService** - used to create new related _vSDK Country Brand_ records and assign field values to them.
+    -   Related records should be created in an AFTER_INSERT event, so that the parent/referenced record is saved first. This allows its record ID to be used when setting the reference in the related/child record.
+    -   In this case, the _vSDK Product_ record's ID is retrieved after it's saved and is used to set the `product__c` reference field in _vSDK Country Brand_ by using the RecordService.
+    -   _vSDK Country Brand_ records are created based on _vSDK Countries_ in the _vSDK Region_. These are related to the _vSDK Product_.
+    - IMPORTANT: For performance considerations, i.e. reduce the chance of exceeding time limits, queries and save operations should NOT be called iteratively in a loop. It is best practice to use a single query to get the necessary data and build a data structure to manipulate and then save records in a batch.
 
 ### Additional Functionality
--   The  **executeLocalContext()** function uses the QueryService to query all countries related to the region of the newly created product record and create a map. This map is used to create new vSDK Country Brand records for each country in the selected region.
--   The  **executeRequestContext()**  function uses a RequestContext object to retrieve a map of regions (key) to countries (value). This map is used to create new vSDK Country Brand records for each country in the selected region.
+-   The  `executeLocalContext()` function uses the QueryService to query all countries related to the region of the newly created product record and create a map. This map is used to create new _vSDK Country Brand_ records for each country in the selected region.
+-   The  `executeRequestContext()` function uses a RequestContext object to retrieve a map of regions (key) to countries (value). This map is used to create new _vSDK Country Brand_ records for each country in the selected region.
 
-To test the **executeRequestContext()** function, set UserDefinedUtils.example_type = REQUEST_CONTEXT.
+To test the `executeRequestContext()` function, set `UserDefinedUtils.example_type = REQUEST_CONTEXT`.
 
-**IMPORTANT**: For performance considerations, i.e. reduce the chance of exeeding time limits, queries and save operations should NOT be called iteratively in a loop. It is best practice to use a single query to get the necessary data and build a data structure to manipulate and then save records in a batch.
-
-Sample code for  **executeLocalContext()** is shown below:
+Sample code for `executeLocalContext()` is shown below:
 
 ```java
 @RecordTriggerInfo(object = "vsdk_product__c", name= "vsdk_product_create_related_country_brand__c", events = RecordEvent.AFTER_INSERT)
