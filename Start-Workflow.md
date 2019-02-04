@@ -12,7 +12,14 @@ The [CountryBrandLifeCycleUserActions ](../blob/release/javasdk/src/main/java/co
 
 -   Starts the _vSDK Country Brand Penetration_ workflow on each new record.
 -   In order to start the workflow asynchronously, the `JobService` calls the "Evaluate Country Brand" object user action. The user will receive a notification email when the workflow has started.
--   The `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+-   First, initialize the `JobService` and `JobParameter` objects. The `JobParameter` object can only be created against the `record_user_action__v` value. 
+
+    ```
+     JobService jobService = ServiceLocator.locate(JobService.class);
+     JobParameters jobParameters = jobService.newJobParameters("record_user_action__v");
+    ```
+
+-   Next, he `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
     -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
@@ -32,11 +39,14 @@ Sample code is shown below:
 
 ```java
 @RecordTriggerInfo(object = "vsdk_country_brand__c", name="vsdk_country_brand_lc_user_actions__c", events = {RecordEvent.AFTER_INSERT, RecordEvent.AFTER_UPDATE})
-public class CountryBrandLifeCycleUserActions implements RecordTrigger {**
+public class CountryBrandLifeCycleUserActions implements RecordTrigger {
 
+   //Get an instance of JobService for invoking user actions, such as changing state and starting workflow
+    JobService jobService = ServiceLocator.locate(JobService.class);
+    JobParameters jobParameters = jobService.newJobParameters("record_user_action__v");
 ...
 
-if (UserDefinedUtils.example_type.equals(UserDefinedUtils.ALL)){
+    if (UserDefinedUtils.example_type.equals(UserDefinedUtils.ALL)){
 
             if (recordEvent.toString().equals("AFTER_INSERT")) {
     
