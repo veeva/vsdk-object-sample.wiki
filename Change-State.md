@@ -15,7 +15,14 @@ The [CountryBrandLifeCycleUserActions](../blob/release/javasdk/src/main/java/com
 
 -   When a workflow is completed and the state is changed to "Active", "Terminated", or "Not Applicable", an AFTER_UPDATE event is triggered on the _vSDK Country Brand_ record.
 -   To trigger a state change on the associated _vSDK Product_, the configured User Action to change state must be invoked via the `JobService`, e.g. "Change State To In Use" on the "Pending" state or "Change State to Off Market" on the "In Use" state.
--   The `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
+-   First, initialize the `JobService` and `JobParameter` objects. The `JobParameter` object can only be created against the `record_user_action__v` value. 
+
+    ```
+     JobService jobService = ServiceLocator.locate(JobService.class);
+     JobParameters jobParameters = jobService.newJobParameters("record_user_action__v");
+    ```
+
+-   Next, the `JobParameter` object has two required parameters that must be set: the `records` and  `user_action_name` parameters.
     -   For  `records`, add each new _vSDK Country Brand_ record to a List<Record> and use it as the input.
         
         `jobParameters.setValue("records", records);`
@@ -38,6 +45,9 @@ Sample code is shown below:
 @RecordTriggerInfo(object = "vsdk_country_brand__c", name="vsdk_country_brand_lc_user_actions__c", events = {RecordEvent.AFTER_INSERT, RecordEvent.AFTER_UPDATE})
 public class CountryBrandLifeCycleUserActions implements RecordTrigger {**
 
+     //Get an instance of Job for invoking user actions, such as changing state and starting workflow
+     JobService jobService = ServiceLocator.locate(JobService.class);
+     JobParameters jobParameters = jobService.newJobParameters("record_user_action__v");
 ...
 
      if (UserDefinedUtils.example_type.equals(UserDefinedUtils.ALL)){
